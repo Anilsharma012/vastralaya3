@@ -14,14 +14,15 @@ import { api } from "@/lib/api";
 interface Coupon {
   _id: string;
   code: string;
+  name: string;
   type: "percentage" | "fixed";
   value: number;
   minOrderAmount: number;
   maxDiscount?: number;
   usageLimit: number;
   usedCount: number;
-  validFrom: string;
-  validUntil: string;
+  startDate?: string;
+  endDate?: string;
   isActive: boolean;
   description?: string;
 }
