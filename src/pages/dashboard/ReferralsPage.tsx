@@ -131,7 +131,7 @@ export default function ReferralsPage() {
               </div>
             </div>
 
-            <Button className="w-full" data-testid="button-share">
+            <Button className="w-full" onClick={handleShare} data-testid="button-share">
               <Share2 className="h-4 w-4 mr-2" />
               Share with Friends
             </Button>
