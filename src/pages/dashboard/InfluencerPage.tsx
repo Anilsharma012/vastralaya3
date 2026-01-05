@@ -23,6 +23,19 @@ import {
 export default function InfluencerPage() {
   const [isInfluencer, setIsInfluencer] = useState(false);
   const [applicationStatus, setApplicationStatus] = useState<'none' | 'pending' | 'approved' | 'rejected'>('none');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleApplySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      setIsSubmitting(true);
+      // Simulate form submission
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      setApplicationStatus('pending');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   if (applicationStatus === 'none' && !isInfluencer) {
     return (
