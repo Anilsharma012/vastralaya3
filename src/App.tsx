@@ -102,8 +102,8 @@ const App = () => (
               <Route path="addresses" element={<AddressesPage />} />
               <Route path="wallet" element={<WalletPage />} />
               <Route path="transactions" element={<PlaceholderPage title="Transactions" />} />
-              <Route path="payments" element={<PlaceholderPage title="Payment Methods" />} />
-              <Route path="rewards" element={<PlaceholderPage title="Rewards" />} />
+              <Route path="payments" element={<PaymentMethodsPage />} />
+              <Route path="rewards" element={<RewardsPage />} />
               <Route path="referrals" element={<ReferralsPage />} />
               <Route path="influencer" element={<InfluencerPage />} />
               <Route path="influencer/stats" element={<PlaceholderPage title="Influencer Stats" />} />
