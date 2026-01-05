@@ -144,8 +144,8 @@ const CouponsPage = () => {
       minOrderAmount: "0",
       maxDiscount: "",
       usageLimit: "100",
-      validFrom: "",
-      validUntil: "",
+      startDate: "",
+      endDate: "",
       isActive: true,
       description: ""
     });
