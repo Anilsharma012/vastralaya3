@@ -72,7 +72,9 @@ const CouponsPage = () => {
         value: parseFloat(formData.value),
         minOrderAmount: parseFloat(formData.minOrderAmount) || 0,
         maxDiscount: formData.maxDiscount ? parseFloat(formData.maxDiscount) : undefined,
-        usageLimit: parseInt(formData.usageLimit) || 100
+        usageLimit: parseInt(formData.usageLimit) || 100,
+        validFrom: formData.startDate || undefined,
+        validUntil: formData.endDate || undefined
       };
 
       if (editingCoupon) {
