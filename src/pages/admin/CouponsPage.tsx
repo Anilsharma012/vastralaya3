@@ -248,7 +248,9 @@ const CouponsPage = () => {
                     <p>Max discount: ₹{coupon.maxDiscount}</p>
                   )}
                   <p>Usage: {coupon.usedCount}/{coupon.usageLimit}</p>
-                  <p>Valid: {new Date(coupon.validFrom).toLocaleDateString()} - {new Date(coupon.validUntil).toLocaleDateString()}</p>
+                  {coupon.startDate && coupon.endDate && (
+                    <p>Valid: {new Date(coupon.startDate).toLocaleDateString()} - {new Date(coupon.endDate).toLocaleDateString()}</p>
+                  )}
                 </div>
 
                 <div className="flex gap-2 pt-2">
@@ -353,9 +355,8 @@ const CouponsPage = () => {
                 <Label>Valid From</Label>
                 <Input
                   type="date"
-                  value={formData.validFrom}
-                  onChange={(e) => setFormData({ ...formData, validFrom: e.target.value })}
-                  required
+                  value={formData.startDate}
+                  onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
                   data-testid="input-valid-from"
                 />
               </div>
@@ -363,9 +364,8 @@ const CouponsPage = () => {
                 <Label>Valid Until</Label>
                 <Input
                   type="date"
-                  value={formData.validUntil}
-                  onChange={(e) => setFormData({ ...formData, validUntil: e.target.value })}
-                  required
+                  value={formData.endDate}
+                  onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
                   data-testid="input-valid-until"
                 />
               </div>
