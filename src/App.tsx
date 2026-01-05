@@ -62,6 +62,7 @@ import InfluencerPage from "./pages/dashboard/InfluencerPage";
 import TicketsPage from "./pages/dashboard/TicketsPage";
 import PaymentMethodsPage from "./pages/dashboard/PaymentMethodsPage";
 import RewardsPage from "./pages/dashboard/RewardsPage";
+import TransactionsPage from "./pages/dashboard/TransactionsPage";
 
 const queryClient = new QueryClient();
 
