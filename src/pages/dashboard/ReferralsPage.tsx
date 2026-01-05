@@ -42,6 +42,26 @@ export default function ReferralsPage() {
     }
   };
 
+  const handleShare = async () => {
+    const shareText = `Join me on Shri Balaji Vastralaya! Use my referral code ${referralCode} and get ₹100 off on your first purchase! ${referralLink}`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Shri Balaji Vastralaya',
+          text: shareText,
+          url: referralLink,
+        });
+      } catch (error) {
+        if ((error as Error).name !== 'AbortError') {
+          handleCopy(referralLink, 'Referral link');
+        }
+      }
+    } else {
+      handleCopy(referralLink, 'Referral link');
+    }
+  };
+
   const stats = [
     { icon: Users, label: 'Total Referrals', value: '0', color: 'text-blue-500' },
     { icon: CheckCircle, label: 'Successful', value: '0', color: 'text-green-500' },
