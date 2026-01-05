@@ -339,28 +339,28 @@ router.get('/products/:id', async (req, res: Response) => {
 
 router.post('/products', async (req: AuthRequest, res: Response) => {
   try {
-    const { name, description, shortDescription, categoryId, subcategoryId, images, price, comparePrice, sku, stock, variants, attributes, tags, sizeChart, isActive, isFeatured, isNewArrival, isBestSeller } = req.body;
-    
+    const { name, description, shortDescription, categoryId, subcategoryId, images, price, comparePrice, sku, stock, variants, attributes, tags, sizeChart, sizeInventory, isActive, isFeatured, isNewArrival, isBestSeller } = req.body;
+
     if (!name || !categoryId || !price || !sku) {
       return res.status(400).json({ message: 'Name, category, price, and SKU are required' });
     }
-    
+
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + Date.now();
-    
+
     const existingSku = await Product.findOne({ sku });
     if (existingSku) {
       return res.status(400).json({ message: 'Product with this SKU already exists' });
     }
-    
+
     const product = new Product({
       name, slug, description, shortDescription, categoryId, subcategoryId,
       images: images || [], price, comparePrice, sku, stock: stock || 0,
       variants: variants || [], attributes: attributes || {},
-      tags: tags || [], sizeChart: sizeChart || undefined,
+      tags: tags || [], sizeChart: sizeChart || undefined, sizeInventory: sizeInventory || undefined,
       isActive: isActive !== undefined ? isActive : true,
       isFeatured: isFeatured || false, isNewArrival: isNewArrival || false, isBestSeller: isBestSeller || false
     });
-    
+
     await product.save();
     res.status(201).json(product);
   } catch (error) {
