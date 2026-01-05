@@ -60,6 +60,8 @@ import WalletPage from "./pages/dashboard/WalletPage";
 import ReferralsPage from "./pages/dashboard/ReferralsPage";
 import InfluencerPage from "./pages/dashboard/InfluencerPage";
 import TicketsPage from "./pages/dashboard/TicketsPage";
+import PaymentMethodsPage from "./pages/dashboard/PaymentMethodsPage";
+import RewardsPage from "./pages/dashboard/RewardsPage";
 
 const queryClient = new QueryClient();
 
