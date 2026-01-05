@@ -709,15 +709,24 @@ router.put('/coupons/:id', async (req: AuthRequest, res: Response) => {
   try {
     const coupon = await Coupon.findById(req.params.id);
     if (!coupon) return res.status(404).json({ message: 'Coupon not found' });
-    
-    const updates = ['code', 'discountType', 'discountValue', 'minOrderValue', 'maxDiscount', 'usageLimit', 'validFrom', 'validTo', 'isActive'];
-    updates.forEach(field => {
-      if (req.body[field] !== undefined) (coupon as any)[field] = req.body[field];
-    });
-    
+
+    const { code, type, value, minOrderAmount, maxDiscount, usageLimit, validFrom, validUntil, isActive, description } = req.body;
+
+    if (code !== undefined) coupon.code = code.toUpperCase();
+    if (type !== undefined) coupon.type = type;
+    if (value !== undefined) coupon.value = value;
+    if (minOrderAmount !== undefined) coupon.minOrderAmount = minOrderAmount;
+    if (maxDiscount !== undefined) coupon.maxDiscount = maxDiscount;
+    if (usageLimit !== undefined) coupon.usageLimit = usageLimit;
+    if (validFrom !== undefined) coupon.startDate = validFrom ? new Date(validFrom) : undefined;
+    if (validUntil !== undefined) coupon.endDate = validUntil ? new Date(validUntil) : undefined;
+    if (isActive !== undefined) coupon.isActive = isActive;
+    if (description !== undefined) coupon.description = description;
+
     await coupon.save();
     res.json(coupon);
   } catch (error) {
+    console.error('Coupon update error:', error);
     res.status(500).json({ message: 'Server error' });
   }
 });
