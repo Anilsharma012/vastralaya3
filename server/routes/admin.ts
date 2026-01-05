@@ -673,22 +673,34 @@ router.get('/coupons', async (req, res: Response) => {
 
 router.post('/coupons', async (req: AuthRequest, res: Response) => {
   try {
-    const { code, discountType, discountValue, minOrderValue, maxDiscount, usageLimit, validFrom, validTo, isActive } = req.body;
-    
-    if (!code || !discountType || discountValue === undefined) {
+    const { code, type, value, minOrderAmount, maxDiscount, usageLimit, validFrom, validUntil, isActive, description } = req.body;
+
+    if (!code || !type || value === undefined) {
       return res.status(400).json({ message: 'Code, discount type, and value are required' });
     }
-    
+
     const existingCoupon = await Coupon.findOne({ code: code.toUpperCase() });
     if (existingCoupon) return res.status(400).json({ message: 'Coupon code already exists' });
-    
+
     const coupon = new Coupon({
-      code: code.toUpperCase(), discountType, discountValue, minOrderValue, maxDiscount, usageLimit, validFrom, validTo, isActive: isActive !== undefined ? isActive : true
+      code: code.toUpperCase(),
+      name: code.toUpperCase(),
+      type,
+      value,
+      minOrderAmount: minOrderAmount || 0,
+      maxDiscount,
+      usageLimit,
+      startDate: validFrom ? new Date(validFrom) : undefined,
+      endDate: validUntil ? new Date(validUntil) : undefined,
+      isActive: isActive !== undefined ? isActive : true,
+      description,
+      createdBy: req.adminId ? new mongoose.Types.ObjectId(req.adminId) : undefined
     });
-    
+
     await coupon.save();
     res.status(201).json(coupon);
   } catch (error) {
+    console.error('Coupon creation error:', error);
     res.status(500).json({ message: 'Server error' });
   }
 });
