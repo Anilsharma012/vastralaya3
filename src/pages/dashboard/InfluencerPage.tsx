@@ -83,49 +83,58 @@ export default function InfluencerPage() {
             <CardTitle>Apply Now</CardTitle>
             <CardDescription>Fill in your details to join our influencer program</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="username">Preferred Username</Label>
-                <Input id="username" placeholder="@yourname" data-testid="input-username" />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="phone">Phone Number</Label>
-                <Input id="phone" placeholder="+91 9876543210" data-testid="input-phone" />
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="bio">About You</Label>
-              <Textarea 
-                id="bio" 
-                placeholder="Tell us about yourself and your audience..."
-                data-testid="input-bio"
-              />
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="instagram">Instagram Profile</Label>
-                <div className="relative">
-                  <Instagram className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input id="instagram" placeholder="instagram.com/username" className="pl-10" data-testid="input-instagram" />
+          <CardContent>
+            <form onSubmit={handleApplySubmit} className="space-y-4">
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="username">Preferred Username</Label>
+                  <Input id="username" placeholder="@yourname" required data-testid="input-username" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="phone">Phone Number</Label>
+                  <Input id="phone" placeholder="+91 9876543210" required data-testid="input-phone" />
                 </div>
               </div>
+
               <div className="space-y-2">
-                <Label htmlFor="youtube">YouTube Channel</Label>
-                <div className="relative">
-                  <Youtube className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input id="youtube" placeholder="youtube.com/@channel" className="pl-10" data-testid="input-youtube" />
+                <Label htmlFor="bio">About You</Label>
+                <Textarea
+                  id="bio"
+                  placeholder="Tell us about yourself and your audience..."
+                  required
+                  data-testid="input-bio"
+                />
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="instagram">Instagram Profile</Label>
+                  <div className="relative">
+                    <Instagram className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input id="instagram" placeholder="instagram.com/username" className="pl-10" data-testid="input-instagram" />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="youtube">YouTube Channel</Label>
+                  <div className="relative">
+                    <Youtube className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input id="youtube" placeholder="youtube.com/@channel" className="pl-10" data-testid="input-youtube" />
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="pt-4">
-              <Button className="w-full" size="lg" data-testid="button-apply">
-                Submit Application
-              </Button>
-            </div>
+              <div className="pt-4">
+                <Button
+                  type="submit"
+                  className="w-full"
+                  size="lg"
+                  disabled={isSubmitting}
+                  data-testid="button-apply"
+                >
+                  {isSubmitting ? 'Submitting...' : 'Submit Application'}
+                </Button>
+              </div>
+            </form>
           </CardContent>
         </Card>
 
