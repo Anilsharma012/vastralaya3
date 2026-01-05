@@ -44,6 +44,13 @@ interface ProductData {
     fieldNames: string[];
     rows: Array<{ size: string; [key: string]: string }>;
   };
+  sizeInventory?: {
+    S?: number;
+    M?: number;
+    L?: number;
+    XL?: number;
+    XXL?: number;
+  };
   isActive: boolean;
   isFeatured: boolean;
   isNewArrival: boolean;
