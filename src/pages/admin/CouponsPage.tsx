@@ -126,8 +126,8 @@ const CouponsPage = () => {
       minOrderAmount: coupon.minOrderAmount.toString(),
       maxDiscount: coupon.maxDiscount?.toString() || "",
       usageLimit: coupon.usageLimit.toString(),
-      validFrom: coupon.validFrom?.split('T')[0] || "",
-      validUntil: coupon.validUntil?.split('T')[0] || "",
+      startDate: coupon.startDate?.split('T')[0] || "",
+      endDate: coupon.endDate?.split('T')[0] || "",
       isActive: coupon.isActive,
       description: coupon.description || ""
     });
