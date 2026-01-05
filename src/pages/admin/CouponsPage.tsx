@@ -160,8 +160,8 @@ const CouponsPage = () => {
     setFormData({ ...formData, code });
   };
 
-  const isExpired = (coupon: Coupon) => new Date(coupon.validUntil) < new Date();
-  const isNotStarted = (coupon: Coupon) => new Date(coupon.validFrom) > new Date();
+  const isExpired = (coupon: Coupon) => coupon.endDate ? new Date(coupon.endDate) < new Date() : false;
+  const isNotStarted = (coupon: Coupon) => coupon.startDate ? new Date(coupon.startDate) > new Date() : false;
 
   const filteredCoupons = coupons.filter(c => 
     c.code.toLowerCase().includes(search.toLowerCase()) ||
